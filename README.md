@@ -49,12 +49,13 @@ Both the 1-byte firmware patch **and** selecting "Other Device" on iOS are requi
 
 ## Step-by-Step Usage
 
-### 1. Download Official V1.02 Firmware
-Download **XD05 Basic V1.02 (ES9018K2M Version)** from the official [xDuoo Download Center](https://xduoo.net/downloads) and extract `xDuoo_XD05_BASIC_v1.02.bin`.
+### 1. Get the Firmware
+- **Quickest:** Download `xDuoo_XD05_BASIC_v1.02_noFU_patched.bin` (and `xDuoo_XD05_BASIC_v1.02_stock.bin` for rollback) directly from [**GitHub Releases (`v1.0.0`)**](https://github.com/suaternurbilge/xduoo-xd05-basic-ios-dop-patch/releases/tag/v1.0.0), then skip straight to **Step 3**.
+- **Verify / Patch Yourself:** Download `xDuoo_XD05_BASIC_v1.02_stock.bin` from Releases (xDuoo's official Google Drive link on [xduoo.net/downloads](https://xduoo.net/downloads) currently requires Google Drive access permission) and run **Step 2** to independently reproduce the exact 1-byte patch.
 
-### 2. Patch Locally
+### 2. Patch Locally (Optional — if patching stock V1.02 yourself)
 ```bash
-python3 patch_xd05_basic_v102.py /path/to/xDuoo_XD05_BASIC_v1.02.bin -o xDuoo_XD05_BASIC_v1.02_noFU.bin
+python3 patch_xd05_basic_v102.py xDuoo_XD05_BASIC_v1.02_stock.bin -o xDuoo_XD05_BASIC_v1.02_noFU.bin
 ```
 
 ### 3. Flash to XD-05 Basic
