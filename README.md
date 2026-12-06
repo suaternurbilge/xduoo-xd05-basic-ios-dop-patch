@@ -29,13 +29,21 @@ Comparing live USB descriptors against a **FiiO K5 Pro** (same XMOS UAC2 archite
 
 ## What the Patch Changes
 
-No proprietary firmware binaries are distributed in this repository. `patch_xd05_basic_v102.py` locally patches the official `xDuoo_XD05_BASIC_v1.02.bin` you download from xDuoo:
+You can either download the pre-patched & stock binaries from [**Releases**](https://github.com/suaternurbilge/xduoo-xd05-basic-ios-dop-patch/releases), or build and verify the exact 1-byte patch yourself using `patch_xd05_basic_v102.py`:
 
 1. Verifies input SHA-256 (`b49e2b4e081e69b9ee9f872320014fbca4bdb8981ee76491afee72b14dfb74b6`).
 2. Bit-reverses the XMOS `xflash` upgrade image (`IMAGE_TAG_2 = 0x00FF51DE`).
 3. Patches **1 byte** at decoded offset `0x6943`: `0x0a → 0x02` (`Output Terminal 0x14 bSourceID`), leaving all XMOS code and the DFU interface untouched.
 4. Recomputes and verifies all three XMOS hardware CRC32 checksums (`pageCrc`, `imageCrc`, `tileCrc`, `poly = 0xEDB88320`).
 5. Verifies output SHA-256 (`72081877125a063ad87e8a761fc3413641d70b58d19ccb9fb3fe2a8aa01e7b14`).
+
+### A/B/A Hardware Verification (iPhone 15 USB-C)
+Tested on the exact same iPhone 15, USB-C cable, and iOS "Other Device" route classification:
+- **Patched `V1.02` + Other Device:** Clean bit-perfect DSD64/128 DoP (no iOS volume slider) ✓
+- **Stock `V1.02` + Other Device:** Silent / DoP fails to lock ✗
+- **Re-flashed Patched `V1.02` + Other Device:** Clean bit-perfect DSD64/128 DoP restored ✓
+
+Both the 1-byte firmware patch **and** selecting "Other Device" on iOS are required.
 
 ---
 
